@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مراجعة كلمات ملف العمادة</title>
+  <style>
+    :root {
+      --bg-1: #0b1120;
+      --bg-2: #111827;
+      --panel: rgba(30, 41, 59, 0.72);
+      --card: rgba(15, 23, 42, 0.92);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --ok: #22c55e;
+      --review: #f59e0b;
+      --border: rgba(148, 163, 184, 0.18);
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.16), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(129, 140, 248, 0.16), transparent 42%),
+        radial-gradient(circle at 50% 90%, rgba(34, 197, 94, 0.10), transparent 45%),
+        linear-gradient(160deg, var(--bg-1), var(--bg-2));
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.2px;
+      background: linear-gradient(90deg, #e0f2fe, #38bdf8, #a5b4fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-left: 6px;
+    }
+
+    .nav-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    button {
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.75);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    button:hover {
+      border-color: rgba(56, 189, 248, 0.55);
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    button.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #061524;
+      border-color: transparent;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.25);
+    }
+
+    button.ok {
+      background: rgba(34, 197, 94, 0.16);
+      border-color: rgba(34, 197, 94, 0.55);
+      color: #86efac;
+    }
+
+    button.warn {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.55);
+      color: #fde68a;
+    }
+
+    main {
+      flex: 1;
+      max-width: 740px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 16px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .panel {
+      background: var(--panel);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #bae6fd;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 28px;
+      line-height: 1.3;
+      background: linear-gradient(90deg, #ffffff, #cbd5e1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 18px 0 20px;
+    }
+
+    .stat-box {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 22px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 7px;
+      background: rgba(148, 163, 184, 0.15);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--ok));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .stage {
+      position: relative;
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    .flashcard {
+      background: linear-gradient(155deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.98));
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 22px;
+      min-height: 270px;
+      padding: 34px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      cursor: pointer;
+    }
+
+    .flashcard.swipe-right {
+      border-color: var(--ok);
+      box-shadow: 0 18px 40px rgba(34, 197, 94, 0.28);
+    }
+
+    .flashcard.swipe-left {
+      border-color: var(--review);
+      box-shadow: 0 18px 40px rgba(245, 158, 11, 0.28);
+    }
+
+    .word {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: #ffffff;
+    }
+
+    .hint {
+      font-size: 13px;
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.1);
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+    }
+
+    .tap-note {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .meaning {
+      font-size: 20px;
+      line-height: 1.6;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 14px;
+      display: none;
+      width: 100%;
+    }
+
+    .flashcard.revealed .meaning { display: block; }
+    .flashcard.revealed .tap-note { display: none; }
+
+    .swipe-hint {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 10px;
+      padding: 0 4px;
+    }
+
+    .actions-two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .actions-two button {
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 800;
+      border-radius: 14px;
+    }
+
+    .review-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .review-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 15px;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .quiz-opt {
+      text-align: right;
+      padding: 13px 16px;
+      font-size: 15px;
+      line-height: 1.5;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.78);
+    }
+
+    .quiz-opt.correct {
+      background: rgba(34, 197, 94, 0.22);
+      border-color: var(--ok);
+      color: #bbf7d0;
+    }
+
+    .quiz-opt.wrong {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: #ef4444;
+      color: #fecaca;
+    }
+
+    .hidden { display: none; }
+
+    footer {
+      text-align: center;
+      padding: 18px 16px 24px;
+      border-top: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .motivation {
+      font-size: 14px;
+      font-weight: 700;
+      color: #bae6fd;
+    }
+
+    .footer-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 520px) {
+      .mini-stats { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+      .word { font-size: 30px; }
+      h1 { font-size: 23px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-group">
+      <span class="brand">Vocab 448</span>
+      <button id="homeBtn" class="primary">الصفحة الرئيسية</button>
+      <button id="reviewTabBtn">كلمات المراجعة (<span id="reviewCount">0</span>)</button>
+      <button id="quizTabBtn">كويز 25 كلمة</button>
+    </div>
+    <div class="nav-group" id="modeControls">
+      <button id="orderBtn">ترتيب الملف</button>
+      <button id="shuffleBtn">عشوائي</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="homeScreen" class="panel">
+      <div class="hero-badge">مراجعة ذكية وسريعة</div>
+      <h1>مراجعة كلمات ملف العمادة</h1>
+      <p style="color:var(--muted); line-height:1.75; margin:0;">
+        اختر طريقة المذاكرة اللي تناسبك، أو ادخل على <strong>كلمات المراجعة</strong> لتثبيت الكلمات الصعبة، أو جرّب <strong>كويز 25 كلمة عشوائي بدون تكرار</strong>. أثناء المذاكرة اضغط على البطاقة لإظهار المعنى، أو اسحبها: <strong>يمين = صح / متقن</strong>، <strong>يسار = غلط / يحتاج مراجعة</strong>.
+      </p>
+
+      <div class="mini-stats">
+        <div class="stat-box">
+          <div class="stat-num" id="totalCount">25</div>
+          <div class="stat-label">إجمالي الكلمات</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" style="color:#86efac;" id="masteredCount">0</div>
+          <div class="stat-label">متقن</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" style="color:#fde68a;" id="reviewStatCount">0</div>
+          <div class="stat-label">يحتاج مراجعة</div>
+        </div>
+      </div>
+
+      <div class="actions-two">
+        <button id="startOrdered" class="primary">البدء بترتيب الملف</button>
+        <button id="startRandom">البدء عشوائياً</button>
+      </div>
+      <div style="margin-top:12px;">
+        <button id="startQuizBtn" style="width:100%; padding:14px; font-size:15px; font-weight:800; border-radius:14px;" class="ok">
+          بدء كويز 25 كلمة (عشوائي بدون تكرار)
+        </button>
+      </div>
+    </section>
+
+    <section id="studyScreen" class="hidden">
+      <div class="stats">
+        <span id="progressText">بطاقة 1 من 1</span>
+        <span id="statusText">غير مصنّف</span>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="studyProgressBar"></div>
+      </div>
+      <div class="stage">
+        <div id="card" class="flashcard" title="اضغط لإظهار المعنى">
+          <div id="wordText" class="word"></div>
+          <div id="hintText" class="hint"></div>
+          <div class="tap-note">اضغط على البطاقة لإظهار المعنى</div>
+          <div id="meaningText" class="meaning"></div>
+        </div>
+        <div class="swipe-hint">
+          <span>← يسار: غلط / يحتاج مراجعة</span>
+          <span>يمين: صح / متقن →</span>
+        </div>
+      </div>
+      <div class="actions-two">
+        <button id="masteredBtn" class="ok">متقن</button>
+        <button id="needsReviewBtn" class="warn">يحتاج مراجعة</button>
+      </div>
+    </section>
+
+    <section id="reviewScreen" class="panel hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; gap:10px; flex-wrap:wrap;">
+        <h2 style="margin:0;">كلمات المراجعة</h2>
+        <button id="practiceReviewBtn" class="primary">مذاكرة هذه الكلمات</button>
+      </div>
+      <div id="reviewList" class="review-list"></div>
+    </section>
+
+    <section id="quizScreen" class="panel hidden">
+      <div class="stats">
+        <span id="quizProgress">سؤال 1 من 25</span>
+        <span id="quizScore">النتيجة: 0</span>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="quizProgressBar"></div>
+      </div>
+      <div id="quizBody">
+        <div style="text-align:center; padding:10px 0 4px;">
+          <div style="font-size:13px; color:var(--muted); margin-bottom:8px;">اختر المعنى الصحيح للكلمة:</div>
+          <div id="quizWord" class="word"></div>
+          <div style="margin-top:10px;">
+            <span id="quizHint" class="hint"></span>
+          </div>
+        </div>
+        <div id="quizOptions" class="quiz-options"></div>
+        <div style="margin-top:16px; display:flex; justify-content:space-between; gap:10px;">
+          <button id="quizRestartBtn">كويز جديد (عشوائي)</button>
+          <button id="quizNextBtn" class="primary hidden">السؤال التالي</button>
+        </div>
+      </div>
+      <div id="quizResult" class="hidden" style="text-align:center; padding:22px 0;">
+        <h2 id="quizResultTitle" style="margin-top:0;"></h2>
+        <p id="quizResultSub" style="color:var(--muted); line-height:1.7;"></p>
+        <div class="actions-two">
+          <button id="quizAgainBtn" class="primary">إعادة الكويز بترتيب عشوائي جديد</button>
+          <button id="quizBackHomeBtn">العودة للرئيسية</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="motivation">كل كلمة تحفظها اليوم تقرّبك خطوة من الفل مارك — بالتوفيق!</div>
+    <div class="footer-sub">مراجعة كلمات ملف العمادة — مشاركة مجانية للفائدة فقط</div>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = "dean_vocab_tags_v1";
+    const WORDS = [
+      {
+            "front": "access",
+            "back": "يصل إلى / يستخدم (فعل) — الحصول على القدرة أو الإذن للدخول أو استخدام شيء ما.",
+            "hint": "صفحة 15 • فعل"
+      },
+      {
+            "front": "admit",
+            "back": "يعترف (فعل) — الاعتراف بشيء ما أو قبوله.",
+            "hint": "صفحة 15 • فعل"
+      },
+      {
+            "front": "advantage",
+            "back": "ميزة (اسم) — شيء يجعلك في وضع أفضل من غيرك.",
+            "hint": "صفحة 15 • اسم"
+      },
+      {
+            "front": "advertise",
+            "back": "يعلن (فعل) — الترويج لمنتج أو خدمة علناً.",
+            "hint": "صفحة 15 • فعل"
+      },
+      {
+            "front": "advertising",
+            "back": "إعلانات (اسم) — النشاط الذي يتم فيه الإعلان أو الترويج لشيء ما علناً.",
+            "hint": "صفحة 15 • اسم"
+      },
+      {
+            "front": "advice",
+            "back": "نصيحة (اسم) — إرشادات أو توصيات تقدم بشأن التصرف الحكيم.",
+            "hint": "صفحة 15 • اسم"
+      },
+      {
+            "front": "affect",
+            "back": "يؤثر (فعل) — التأثير على شيء أو شخص ما.",
+            "hint": "صفحة 15 • فعل"
+      },
+      {
+            "front": "affordable",
+            "back": "بسعر معقول / في المتناول (صفة) — غير مكلف أو مناسب للميزانية.",
+            "hint": "صفحة 15 • صفة"
+      },
+      {
+            "front": "ancestor",
+            "back": "سلف (اسم) — شخص من عائلتك عاش قبل زمن طويل.",
+            "hint": "صفحة 15 • اسم"
+      },
+      {
+            "front": "appearance",
+            "back": "مظهر (اسم) — الطريقة التي يبدو أو يظهر بها شيء ما للآخرين.",
+            "hint": "صفحة 15 • اسم"
+      },
+      {
+            "front": "appropriately",
+            "back": "بشكل مناسب (ظرف) — بطريقة مناسبة أو ملائمة.",
+            "hint": "صفحة 16 • ظرف"
+      },
+      {
+            "front": "artificial",
+            "back": "صناعي (صفة) — مصنوع من صنع الإنسان بدلاً من أن يكون طبيعياً.",
+            "hint": "صفحة 16 • صفة"
+      },
+      {
+            "front": "assist",
+            "back": "يساعد (فعل) — مساعدة أو تقديم الدعم لشخص أو شيء ما.",
+            "hint": "صفحة 16 • فعل"
+      },
+      {
+            "front": "attentive",
+            "back": "منتبه (صفة) — الانتباه الدقيق لشيء أو شخص ما.",
+            "hint": "صفحة 16 • صفة"
+      },
+      {
+            "front": "automatically",
+            "back": "تلقائياً (ظرف) — يحدث من تلقاء نفسه دون تدخل بشري.",
+            "hint": "صفحة 16 • ظرف"
+      },
+      {
+            "front": "avoid",
+            "back": "يتجنب (فعل) — الامتناع عن أو تجنب فعل شيء ما.",
+            "hint": "صفحة 16 • فعل"
+      },
+      {
+            "front": "awkward",
+            "back": "محرج (صفة) — الشعور بالإحراج أو التوتر.",
+            "hint": "صفحة 16 • صفة"
+      },
+      {
+            "front": "ban",
+            "back": "يحظر / يمنع (فعل) — الحظر أو المنع رسمياً أو قانونياً.",
+            "hint": "صفحة 16 • فعل"
+      },
+      {
+            "front": "beautiful",
+            "back": "جميل (صفة) — مبهج للحواس أو العقل بشكل جمالي.",
+            "hint": "صفحة 16 • صفة"
+      },
+      {
+            "front": "behavior",
+            "back": "سلوك (اسم) — الطريقة التي يتصرف بها شخص ما خاصة تجاه الآخرين.",
+            "hint": "صفحة 16 • اسم"
+      },
+      {
+            "front": "benefit",
+            "back": "فائدة (اسم / فعل) — الفائدة أو المصلحة المكتسبة من شيء ما.",
+            "hint": "صفحة 17 • اسم / فعل"
+      },
+      {
+            "front": "blend in",
+            "back": "يتماهى / يتناسق (عبارة فعلية) — تشابه لونه أو شكله مع ما حوله فلا يُلاحظ بسهولة.",
+            "hint": "صفحة 17 • عبارة فعلية"
+      },
+      {
+            "front": "brain",
+            "back": "دماغ (اسم) — العضو الذي يتحكم في التفكير والذاكرة والعواطف.",
+            "hint": "صفحة 17 • اسم"
+      },
+      {
+            "front": "brake",
+            "back": "مكابح (اسم) — جهاز لإبطاء أو إيقاف مركبة.",
+            "hint": "صفحة 17 • اسم"
+      },
+      {
+            "front": "brilliant",
+            "back": "ساطع / لامع (صفة) — ساطع جداً للألوان والضوء.",
+            "hint": "صفحة 17 • صفة"
+      },
+      {
+            "front": "buck the trend",
+            "back": "يتحدى الاتجاه (عبارة فعلية) — معارضة أو الذهاب ضد الاتجاه السائد.",
+            "hint": "صفحة 17 • عبارة فعلية"
+      },
+      {
+            "front": "challenge",
+            "back": "تحدي (اسم) — مهمة أو حالة تختبر قدرات شخص ما.",
+            "hint": "صفحة 17 • اسم"
+      },
+      {
+            "front": "character",
+            "back": "شخصية (اسم) — الصفات العقلية والأخلاقية المميزة للفرد.",
+            "hint": "صفحة 17 • اسم"
+      },
+      {
+            "front": "chat",
+            "back": "يدردش (فعل) — التحدث بطريقة ودية وغير رسمية.",
+            "hint": "صفحة 17 • فعل"
+      },
+      {
+            "front": "clear",
+            "back": "واضح (صفة) — سهل الفهم أو الإدراك.",
+            "hint": "صفحة 17 • صفة"
+      },
+      {
+            "front": "clue",
+            "back": "دليل / تلميح (اسم) — معلومة تستخدم لحل مشكلة.",
+            "hint": "صفحة 18 • اسم"
+      },
+      {
+            "front": "coincidence",
+            "back": "مصادفة (اسم) — التقاء الأحداث أو الظروف دون سبب ظاهر.",
+            "hint": "صفحة 18 • اسم"
+      },
+      {
+            "front": "comfort zone",
+            "back": "منطقة الراحة (عبارة اسمية) — الحالة التي يشعر فيها الشخص بالأمان أو الراحة.",
+            "hint": "صفحة 18 • عبارة اسمية"
+      },
+      {
+            "front": "common",
+            "back": "شائع (صفة) — موجود أو متكرر بشكل معتاد.",
+            "hint": "صفحة 18 • صفة"
+      },
+      {
+            "front": "concept",
+            "back": "مفهوم (اسم) — فكرة أو مبدأ مجرد.",
+            "hint": "صفحة 18 • اسم"
+      },
+      {
+            "front": "connect",
+            "back": "يتصل (فعل) — ربط أو وصل شيء بشيء آخر.",
+            "hint": "صفحة 18 • فعل"
+      },
+      {
+            "front": "consider",
+            "back": "يفكر في / يأخذ في الاعتبار (فعل) — التفكير في شيء بعناية.",
+            "hint": "صفحة 18 • فعل"
+      },
+      {
+            "front": "contribute",
+            "back": "يساهم (فعل) — المساهمة أو الإضافة لسبب أو نشاط ما.",
+            "hint": "صفحة 18 • فعل"
+      },
+      {
+            "front": "corporation",
+            "back": "شركة كبيرة (اسم) — شركة أو مؤسسة تجارية كبيرة.",
+            "hint": "صفحة 18 • اسم"
+      },
+      {
+            "front": "courage",
+            "back": "شجاعة (اسم) — القدرة على مواجهة الخوف أو الخطر.",
+            "hint": "صفحة 18 • اسم"
+      },
+      {
+            "front": "courteous",
+            "back": "مهذب (صفة) — مهذب ومحترم ومراعٍ للآخرين.",
+            "hint": "صفحة 19 • صفة"
+      },
+      {
+            "front": "courtesy",
+            "back": "لباقة / أدب في التعامل (اسم) — سلوك مهذب يُظهر الاحترام للآخرين.",
+            "hint": "صفحة 19 • اسم"
+      },
+      {
+            "front": "cousin",
+            "back": "ابن العم / ابن الخال (اسم) — ابن أو ابنة العم أو العمة أو الخال أو الخالة.",
+            "hint": "صفحة 19 • اسم"
+      },
+      {
+            "front": "culture",
+            "back": "ثقافة (اسم) — الفنون والعادات والتقاليد التي تميز مجتمعاً.",
+            "hint": "صفحة 19 • اسم"
+      },
+      {
+            "front": "invent",
+            "back": "يخترع (فعل) — اختراع شيء جديد لم يكن موجوداً من قبل.",
+            "hint": "صفحة 19 • فعل"
+      },
+      {
+            "front": "journalist",
+            "back": "صحفي (اسم) — شخص يكتب أو ينقل القصص الصحفية.",
+            "hint": "صفحة 19 • اسم"
+      },
+      {
+            "front": "lifestyle",
+            "back": "أسلوب حياة (اسم) — الطريقة التي يعيش بها الشخص أو المجموعة.",
+            "hint": "صفحة 19 • اسم"
+      },
+      {
+            "front": "make a good impression",
+            "back": "يترك انطباعاً جيداً (عبارة فعلية) — ترك تأثير إيجابي أو دائم لدى الآخرين.",
+            "hint": "صفحة 19 • عبارة فعلية"
+      },
+      {
+            "front": "manage",
+            "back": "يدير (فعل) — إدارة أو الإشراف على شيء ما.",
+            "hint": "صفحة 19 • فعل"
+      },
+      {
+            "front": "manners",
+            "back": "آداب (اسم) — الطريقة المهذبة للتعامل مع الآخرين.",
+            "hint": "صفحة 19 • اسم"
+      },
+      {
+            "front": "match",
+            "back": "يطابق (فعل) — التوافق أو التماثل بين شيء وآخر.",
+            "hint": "صفحة 20 • فعل"
+      },
+      {
+            "front": "meaningful",
+            "back": "ذو معنى (صفة) — ذو دلالة أو أهمية كبيرة.",
+            "hint": "صفحة 20 • صفة"
+      },
+      {
+            "front": "notice",
+            "back": "يلاحظ (فعل) — ملاحظة شيء ما من خلال المراقبة.",
+            "hint": "صفحة 20 • فعل"
+      },
+      {
+            "front": "object",
+            "back": "شيء / جسم (اسم) — شيء يمكن رؤيته ولمسه.",
+            "hint": "صفحة 20 • اسم"
+      },
+      {
+            "front": "original",
+            "back": "أصلي (صفة) — غير مقلد أو مبتكر.",
+            "hint": "صفحة 20 • صفة"
+      },
+      {
+            "front": "pace",
+            "back": "وتيرة / سرعة (اسم) — سرعة أو وتيرة حدوث شيء ما.",
+            "hint": "صفحة 20 • اسم"
+      },
+      {
+            "front": "participant",
+            "back": "مشارك (اسم) — شخص يشارك في نشاط أو حدث.",
+            "hint": "صفحة 20 • اسم"
+      },
+      {
+            "front": "pass down",
+            "back": "يورّث / ينقل للأجيال (عبارة فعلية) — نقل شيء أو حرفة عبر الأجيال.",
+            "hint": "صفحة 20 • عبارة فعلية"
+      },
+      {
+            "front": "peaceful",
+            "back": "هادئ (صفة) — هادئ وخالٍ من الاضطراب.",
+            "hint": "صفحة 20 • صفة"
+      },
+      {
+            "front": "performance",
+            "back": "أداء (اسم) — الطريقة التي يعمل بها شخص أو شيء ما.",
+            "hint": "صفحة 20 • اسم"
+      },
+      {
+            "front": "period",
+            "back": "فترة زمنية (اسم) — مدة أو فترة زمنية محددة.",
+            "hint": "صفحة 20 • اسم"
+      },
+      {
+            "front": "physical",
+            "back": "فحص طبي شامل (اسم) — فحص طبي شامل للجسم.",
+            "hint": "صفحة 21 • اسم"
+      },
+      {
+            "front": "poison",
+            "back": "سم (اسم) — مادة قد تضر أو تقتل الكائنات الحية.",
+            "hint": "صفحة 21 • اسم"
+      },
+      {
+            "front": "polite",
+            "back": "مهذب (صفة) — يظهر الاحترام والآداب تجاه الآخرين.",
+            "hint": "صفحة 21 • صفة"
+      },
+      {
+            "front": "positive",
+            "back": "إيجابي (صفة) — متفائل وينظر إلى الجانب الجيد من الأمور.",
+            "hint": "صفحة 21 • صفة"
+      },
+      {
+            "front": "post",
+            "back": "ينشر (فعل) — نشر أو مشاركة شيء ما على وسائل التواصل.",
+            "hint": "صفحة 21 • فعل"
+      },
+      {
+            "front": "postage",
+            "back": "رسوم البريد (اسم) — تكلفة إرسال البريد.",
+            "hint": "صفحة 21 • اسم"
+      },
+      {
+            "front": "potential",
+            "back": "محتمل (صفة) — يمكن أن يصبح شيئاً في المستقبل.",
+            "hint": "صفحة 21 • صفة"
+      },
+      {
+            "front": "predator",
+            "back": "مفترس (اسم) — حيوان يطارد ويقتل حيوانات أخرى للغذاء.",
+            "hint": "صفحة 21 • اسم"
+      },
+      {
+            "front": "pride",
+            "back": "فخر / اعتزاز (اسم) — شعور بالرضا والاعتزاز بما أنجزته.",
+            "hint": "صفحة 21 • اسم"
+      },
+      {
+            "front": "principal",
+            "back": "مدير (اسم) — رئيس المدرسة أو المؤسسة التعليمية.",
+            "hint": "صفحة 21 • اسم"
+      },
+      {
+            "front": "privacy",
+            "back": "خصوصية (اسم) — حالة العيش بحرية دون تدخل من الآخرين.",
+            "hint": "صفحة 22 • اسم"
+      },
+      {
+            "front": "process",
+            "back": "يعالج (المعلومات) (فعل) — التعامل مع المعلومات وفهمها.",
+            "hint": "صفحة 22 • فعل"
+      },
+      {
+            "front": "productive",
+            "back": "منتج (صفة) — إنتاج أو تحقيق الكثير من العمل أو النتائج.",
+            "hint": "صفحة 22 • صفة"
+      },
+      {
+            "front": "provide",
+            "back": "يوفر / يقدم (فعل) — تقديم أو توفير شيء ضروري أو مرغوب.",
+            "hint": "صفحة 22 • فعل"
+      },
+      {
+            "front": "psychologist",
+            "back": "عالم نفس (اسم) — مختص في دراسة السلوك والعقل البشري.",
+            "hint": "صفحة 22 • اسم"
+      },
+      {
+            "front": "psychology",
+            "back": "علم النفس (اسم) — دراسة العقل والسلوك البشري.",
+            "hint": "صفحة 22 • اسم"
+      },
+      {
+            "front": "purchase",
+            "back": "شراء (اسم) — عملية شراء شيء ما.",
+            "hint": "صفحة 22 • اسم"
+      },
+      {
+            "front": "react",
+            "back": "يتفاعل (فعل) — الاستجابة لحدث أو مؤثر.",
+            "hint": "صفحة 22 • فعل"
+      },
+      {
+            "front": "realistic",
+            "back": "واقعي (صفة) — القبول بالأمور كما هي دون تحسين مبالغ فيه.",
+            "hint": "صفحة 22 • صفة"
+      },
+      {
+            "front": "realize",
+            "back": "يدرك (فعل) — إدراك أو فهم شيء ما بوضوح.",
+            "hint": "صفحة 22 • فعل"
+      },
+      {
+            "front": "reason",
+            "back": "سبب (اسم) — سبب أو تفسير لشيء ما.",
+            "hint": "صفحة 23 • اسم"
+      },
+      {
+            "front": "reasonable",
+            "back": "معقول (السعر) (صفة) — ليس غالياً جداً؛ سعره معقول.",
+            "hint": "صفحة 23 • صفة"
+      },
+      {
+            "front": "recommend",
+            "back": "يوصي (فعل) — اقتراح شيء كخيار جيد.",
+            "hint": "صفحة 23 • فعل"
+      },
+      {
+            "front": "record",
+            "back": "سجل (اسم) — سجل أو وثيقة مكتوبة رسمية أو تاريخية.",
+            "hint": "صفحة 23 • اسم"
+      },
+      {
+            "front": "relationship",
+            "back": "علاقة (اسم) — الطريقة التي يتصل بها شخصان أو أكثر.",
+            "hint": "صفحة 23 • اسم"
+      },
+      {
+            "front": "replace",
+            "back": "يستبدل (فعل) — استبدال شيء ما أو شخص ما بآخر.",
+            "hint": "صفحة 23 • فعل"
+      },
+      {
+            "front": "represent",
+            "back": "يرمز إلى (فعل) — أن يكون رمزاً أو علامة على شيء.",
+            "hint": "صفحة 23 • فعل"
+      },
+      {
+            "front": "custom",
+            "back": "عادة (اسم) — عادة أو تقليد متبع.",
+            "hint": "صفحة 23 • اسم"
+      },
+      {
+            "front": "database",
+            "back": "قاعدة بيانات (اسم) — مجموعة من البيانات المهيكلة في الحاسوب.",
+            "hint": "صفحة 23 • اسم"
+      },
+      {
+            "front": "deal with",
+            "back": "التعامل مع (عبارة فعلية) — التعامل مع أو مواجهة وضع أو مشكلة.",
+            "hint": "صفحة 23 • عبارة فعلية"
+      },
+      {
+            "front": "decline",
+            "back": "ينخفض / يتراجع (فعل) — أن يقل الشيء أو ينخفض.",
+            "hint": "صفحة 24 • فعل"
+      },
+      {
+            "front": "decrease",
+            "back": "ينخفض (فعل) — تقليل أو انخفاض في الكمية أو الدرجة.",
+            "hint": "صفحة 24 • فعل"
+      },
+      {
+            "front": "depend on",
+            "back": "يعتمد على (عبارة فعلية) — الاعتماد على شيء أو شخص ما.",
+            "hint": "صفحة 24 • عبارة فعلية"
+      },
+      {
+            "front": "dependable",
+            "back": "موثوق (صفة) — شخص يمكن الاعتماد عليه في أي وقت.",
+            "hint": "صفحة 24 • صفة"
+      },
+      {
+            "front": "dependent on",
+            "back": "معتمد على (عبارة وصفية) — الاعتماد على شيء للحصول على الدعم.",
+            "hint": "صفحة 24 • عبارة وصفية"
+      },
+      {
+            "front": "design",
+            "back": "يصمم (فعل) — التخطيط أو الإبداع لشيء ما بوظيفة محددة.",
+            "hint": "صفحة 24 • فعل"
+      },
+      {
+            "front": "developer",
+            "back": "مطور (اسم) — الشخص الذي يطور أو يحسّن البرمجيات.",
+            "hint": "صفحة 24 • اسم"
+      },
+      {
+            "front": "digital",
+            "back": "رقمي (صفة) — يتعلق بالتكنولوجيا والإشارات الرقمية.",
+            "hint": "صفحة 24 • صفة"
+      },
+      {
+            "front": "disconnect",
+            "back": "يفصل (فعل) — فصل شيء أو إبعاده.",
+            "hint": "صفحة 24 • فعل"
+      },
+      {
+            "front": "encourage",
+            "back": "يشجع (فعل) — تقديم الدعم أو الثقة لشخص ما.",
+            "hint": "صفحة 24 • فعل"
+      },
+      {
+            "front": "energy",
+            "back": "طاقة (اسم) — القدرة على إنجاز العمل أو إحداث التغيير.",
+            "hint": "صفحة 25 • اسم"
+      },
+      {
+            "front": "enormous",
+            "back": "ضخم (صفة) — كبير جداً في الحجم أو المدى.",
+            "hint": "صفحة 25 • صفة"
+      },
+      {
+            "front": "entertainment",
+            "back": "ترفيه (اسم) — الأنشطة التي توفر التسلية أو الترفيه.",
+            "hint": "صفحة 25 • اسم"
+      },
+      {
+            "front": "enthusiasm",
+            "back": "حماس (اسم) — شعور قوي بالرغبة والاهتمام بشيء.",
+            "hint": "صفحة 25 • اسم"
+      },
+      {
+            "front": "environment",
+            "back": "بيئة (اسم) — الطبيعة والظروف المحيطة بالكائنات الحية.",
+            "hint": "صفحة 25 • اسم"
+      },
+      {
+            "front": "equipment",
+            "back": "معدات (اسم) — الأدوات أو الآلات المستخدمة لغرض معين.",
+            "hint": "صفحة 25 • اسم"
+      },
+      {
+            "front": "essential",
+            "back": "أساسي (صفة) — ضروري أو أساسي لنجاح شيء ما.",
+            "hint": "صفحة 25 • صفة"
+      },
+      {
+            "front": "establish",
+            "back": "يؤسس (فعل) — إنشاء أو تأسيس شيء ما كنظام أو مؤسسة.",
+            "hint": "صفحة 25 • فعل"
+      },
+      {
+            "front": "etiquette",
+            "back": "آداب السلوك (اسم) — آداب السلوك أو التصرف في المواقف الاجتماعية.",
+            "hint": "صفحة 25 • اسم"
+      },
+      {
+            "front": "eventually",
+            "back": "في النهاية (ظرف) — في النهاية أو في آخر المطاف.",
+            "hint": "صفحة 25 • ظرف"
+      },
+      {
+            "front": "examine",
+            "back": "يفحص (فعل) — فحص أو تدقيق شيء ما بعناية.",
+            "hint": "صفحة 26 • فعل"
+      },
+      {
+            "front": "expand",
+            "back": "يوسع (فعل) — توسيع شيء ما ليشمل مساحة أو عدداً أكبر.",
+            "hint": "صفحة 26 • فعل"
+      },
+      {
+            "front": "expert",
+            "back": "خبير (اسم) — شخص لديه مستوى عالٍ من المعرفة أو المهارة.",
+            "hint": "صفحة 26 • اسم"
+      },
+      {
+            "front": "express",
+            "back": "يعبر (فعل) — التعبير عن فكرة أو شعور أو رأي.",
+            "hint": "صفحة 26 • فعل"
+      },
+      {
+            "front": "face-to-face",
+            "back": "وجه لوجه (عبارة) — التفاعل المباشر مع شخص آخر بشكل شخصي.",
+            "hint": "صفحة 26 • عبارة"
+      },
+      {
+            "front": "fail",
+            "back": "يفشل (فعل) — عدم النجاح في تحقيق هدف.",
+            "hint": "صفحة 26 • فعل"
+      },
+      {
+            "front": "failure",
+            "back": "فشل (اسم) — فشل في تحقيق هدف معين.",
+            "hint": "صفحة 26 • اسم"
+      },
+      {
+            "front": "find",
+            "back": "يجد (فعل) — العثور على شيء أو اكتشافه.",
+            "hint": "صفحة 26 • فعل"
+      },
+      {
+            "front": "find out",
+            "back": "يكتشف (عبارة فعلية) — اكتشاف شيء بعد البحث.",
+            "hint": "صفحة 26 • عبارة فعلية"
+      },
+      {
+            "front": "firmly",
+            "back": "بإحكام / بقوة (ظرف) — بقوة وإحكام.",
+            "hint": "صفحة 26 • ظرف"
+      },
+      {
+            "front": "forever",
+            "back": "للأبد (ظرف) — إلى الأبد أو للأبدية.",
+            "hint": "صفحة 27 • ظرف"
+      },
+      {
+            "front": "friendship",
+            "back": "صداقة (اسم) — علاقة قريبة بين الناس قائمة على المودة.",
+            "hint": "صفحة 27 • اسم"
+      },
+      {
+            "front": "frustrated",
+            "back": "محبط (صفة) — شعور بالإحباط بسبب عدم القدرة على تحقيق شيء.",
+            "hint": "صفحة 27 • صفة"
+      },
+      {
+            "front": "gesture",
+            "back": "إيماءة (اسم) — حركة تعبر عن فكرة أو شعور.",
+            "hint": "صفحة 27 • اسم"
+      },
+      {
+            "front": "get along",
+            "back": "ينسجم (عبارة فعلية) — التوافق أو الانسجام مع شخص ما.",
+            "hint": "صفحة 27 • عبارة فعلية"
+      },
+      {
+            "front": "get the point",
+            "back": "يفهم المقصود (عبارة فعلية) — فهم الفكرة أو الرسالة الرئيسية.",
+            "hint": "صفحة 27 • عبارة فعلية"
+      },
+      {
+            "front": "goal",
+            "back": "هدف (اسم) — الهدف أو الغرض الذي يسعى الشخص لتحقيقه.",
+            "hint": "صفحة 27 • اسم"
+      },
+      {
+            "front": "headline",
+            "back": "عنوان رئيسي (اسم) — العنوان الرئيسي للمقالة أو القصة.",
+            "hint": "صفحة 27 • اسم"
+      },
+      {
+            "front": "hide",
+            "back": "يختبئ (فعل) — إخفاء شيء أو شخص عن الأنظار.",
+            "hint": "صفحة 27 • فعل"
+      },
+      {
+            "front": "identity",
+            "back": "هوية (اسم) — الخصائص أو المعتقدات التي تميز شخصاً أو مجموعة.",
+            "hint": "صفحة 27 • اسم"
+      },
+      {
+            "front": "improve",
+            "back": "يحسن (فعل) — تحسين شيء ما ليصبح أفضل.",
+            "hint": "صفحة 28 • فعل"
+      },
+      {
+            "front": "increase",
+            "back": "زيادة (اسم) — زيادة شيء ما ليصبح أكبر أو أكثر.",
+            "hint": "صفحة 28 • اسم"
+      },
+      {
+            "front": "influence",
+            "back": "تأثير / يؤثر (اسم / فعل) — القدرة على التأثير في شخص أو شيء ما.",
+            "hint": "صفحة 28 • اسم / فعل"
+      },
+      {
+            "front": "informal",
+            "back": "غير رسمي (صفة) — غير رسمي أو غير مقيد بالمظاهر الرسمية.",
+            "hint": "صفحة 28 • صفة"
+      },
+      {
+            "front": "inherit",
+            "back": "يرث (فعل) — أن تأخذ صفة أو شيئاً من والديك.",
+            "hint": "صفحة 28 • فعل"
+      },
+      {
+            "front": "input",
+            "back": "مساهمة / رأي (اسم) — أفكار أو نصائح أو معلومات تقدم للمساعدة.",
+            "hint": "صفحة 28 • اسم"
+      },
+      {
+            "front": "insect",
+            "back": "حشرة (اسم) — حيوان صغير له ستة أرجل وأجزاء جسمية ثلاث.",
+            "hint": "صفحة 28 • اسم"
+      },
+      {
+            "front": "instant",
+            "back": "فوري (صفة) — شيء يحدث فوراً ودون تأخير.",
+            "hint": "صفحة 28 • صفة"
+      },
+      {
+            "front": "interact",
+            "back": "يتفاعل (فعل) — التفاعل أو التواصل مع الآخرين.",
+            "hint": "صفحة 28 • فعل"
+      },
+      {
+            "front": "internal",
+            "back": "داخلي (صفة) — مرتبط أو موجود داخل شيء ما.",
+            "hint": "صفحة 28 • صفة"
+      },
+      {
+            "front": "interrupt",
+            "back": "يقاطع (فعل) — إيقاف شخص عن الكلام أو القيام بشيء.",
+            "hint": "صفحة 29 • فعل"
+      },
+      {
+            "front": "researcher",
+            "back": "باحث (اسم) — شخص يجري دراسات وتحقيقات.",
+            "hint": "صفحة 29 • اسم"
+      },
+      {
+            "front": "respect",
+            "back": "احترام (اسم) — الإعجاب والتقدير للآخرين.",
+            "hint": "صفحة 29 • اسم"
+      },
+      {
+            "front": "respond",
+            "back": "يرد (فعل) — الرد أو الاستجابة لشيء ما.",
+            "hint": "صفحة 29 • فعل"
+      },
+      {
+            "front": "responsibility",
+            "back": "مسؤولية (اسم) — واجب أو التزام لضمان إنجاز شيء ما.",
+            "hint": "صفحة 29 • اسم"
+      },
+      {
+            "front": "review",
+            "back": "مراجعة (اسم) — تقييم أو نقد شيء ما.",
+            "hint": "صفحة 29 • اسم"
+      },
+      {
+            "front": "rude",
+            "back": "فظ (صفة) — عدم وجود آداب أو احترام.",
+            "hint": "صفحة 29 • صفة"
+      },
+      {
+            "front": "scary",
+            "back": "مخيف (صفة) — يسبب الخوف أو الفزع.",
+            "hint": "صفحة 29 • صفة"
+      },
+      {
+            "front": "scream",
+            "back": "يصرخ (فعل) — إصدار صرخة عالية أو حادة.",
+            "hint": "صفحة 29 • فعل"
+      },
+      {
+            "front": "search",
+            "back": "يبحث (فعل) — البحث عن شيء أو التحقيق فيه.",
+            "hint": "صفحة 29 • فعل"
+      },
+      {
+            "front": "separate",
+            "back": "منفصل (صفة) — غير متصل أو بعيد عن الآخرين.",
+            "hint": "صفحة 29 • صفة"
+      },
+      {
+            "front": "service",
+            "back": "خدمة (اسم) — العمل الذي يقدمه شخص أو مكان للزبائن.",
+            "hint": "صفحة 30 • اسم"
+      },
+      {
+            "front": "shape",
+            "back": "شكل (اسم) — شكل أو هيئة شيء ما.",
+            "hint": "صفحة 30 • اسم"
+      },
+      {
+            "front": "shout out",
+            "back": "ينادي بصوت عالٍ (عبارة فعلية) — رفع الصوت أو النداء بصوت عالٍ.",
+            "hint": "صفحة 30 • عبارة فعلية"
+      },
+      {
+            "front": "silly",
+            "back": "سخيف (صفة) — التصرف بشكل سخيف أو طفولي.",
+            "hint": "صفحة 30 • صفة"
+      },
+      {
+            "front": "situation",
+            "back": "موقف (اسم) — مجموعة من الظروف التي تحدث فيها.",
+            "hint": "صفحة 30 • اسم"
+      },
+      {
+            "front": "skin",
+            "back": "جلد / بشرة (اسم) — الطبقة الخارجية للجسم.",
+            "hint": "صفحة 30 • اسم"
+      },
+      {
+            "front": "skip",
+            "back": "يتخطى (فعل) — تجاهل شيء أو عدم إتمامه.",
+            "hint": "صفحة 30 • فعل"
+      },
+      {
+            "front": "slave",
+            "back": "عبد (اسم) — شخص مملوك لآخر ويجبر على العمل.",
+            "hint": "صفحة 30 • اسم"
+      },
+      {
+            "front": "social",
+            "back": "اجتماعي (صفة) — متعلق بالمجتمع وكيفية تفاعل الناس.",
+            "hint": "صفحة 30 • صفة"
+      },
+      {
+            "front": "society",
+            "back": "مجتمع (اسم) — مجموعة كبيرة من الناس يعيشون معاً.",
+            "hint": "صفحة 30 • اسم"
+      },
+      {
+            "front": "solid",
+            "back": "سادة (لون واحد) (صفة) — بلون واحد فقط دون ألوان أخرى.",
+            "hint": "صفحة 31 • صفة"
+      },
+      {
+            "front": "specific",
+            "back": "محدد (صفة) — محدد أو دقيق.",
+            "hint": "صفحة 31 • صفة"
+      },
+      {
+            "front": "spread",
+            "back": "ينتشر (فعل) — أن يصل إلى منطقة واسعة أو عدد كبير.",
+            "hint": "صفحة 31 • فعل"
+      },
+      {
+            "front": "straight",
+            "back": "مستقيم (صفة) — في خط مباشر أو طريق دون انحناءات.",
+            "hint": "صفحة 31 • صفة"
+      },
+      {
+            "front": "strange",
+            "back": "غريب (صفة) — غير عادي أو غير متوقع.",
+            "hint": "صفحة 31 • صفة"
+      },
+      {
+            "front": "strength",
+            "back": "نقطة قوة (اسم) — صفة جيدة أو قدرة يملكها شخص.",
+            "hint": "صفحة 31 • اسم"
+      },
+      {
+            "front": "stress",
+            "back": "توتر (اسم) — التوتر العقلي أو العاطفي الناتج عن ضغوط.",
+            "hint": "صفحة 31 • اسم"
+      },
+      {
+            "front": "study",
+            "back": "دراسة (اسم) — بحث يدرس موضوعاً بالتفصيل.",
+            "hint": "صفحة 31 • اسم"
+      },
+      {
+            "front": "survive",
+            "back": "ينجو (فعل) — الاستمرار في الحياة رغم الصعوبات.",
+            "hint": "صفحة 31 • فعل"
+      },
+      {
+            "front": "take care of",
+            "back": "يعتني بـ (عبارة فعلية) — العناية بشيء أو شخص ما.",
+            "hint": "صفحة 31 • عبارة فعلية"
+      },
+      {
+            "front": "take part in",
+            "back": "يشارك في (عبارة فعلية) — المشاركة في نشاط أو حدث.",
+            "hint": "صفحة 32 • عبارة فعلية"
+      },
+      {
+            "front": "talent",
+            "back": "موهبة (اسم) — قدرة أو مهارة طبيعية.",
+            "hint": "صفحة 32 • اسم"
+      },
+      {
+            "front": "technology",
+            "back": "تكنولوجيا (اسم) — تطبيق المعرفة العلمية لأغراض عملية.",
+            "hint": "صفحة 32 • اسم"
+      },
+      {
+            "front": "tendency",
+            "back": "ميل (اسم) — ميل الشخص إلى فعل شيء بشكل متكرر.",
+            "hint": "صفحة 32 • اسم"
+      },
+      {
+            "front": "traditional",
+            "back": "تقليدي (صفة) — متعلق بالعادات أو الممارسات القديمة.",
+            "hint": "صفحة 32 • صفة"
+      },
+      {
+            "front": "trend",
+            "back": "اتجاه (اسم) — تطور أو تغيير عام في اتجاه معين.",
+            "hint": "صفحة 32 • اسم"
+      },
+      {
+            "front": "twin",
+            "back": "توأم (اسم) — أحد طفلين يولدان في الوقت نفسه من الأم نفسها.",
+            "hint": "صفحة 32 • اسم"
+      },
+      {
+            "front": "typical",
+            "back": "نموذجي (صفة) — تمثيل الخصائص المعتادة أو المتوقعة.",
+            "hint": "صفحة 32 • صفة"
+      },
+      {
+            "front": "unaware",
+            "back": "غير مدرك (صفة) — غير مدرك لشيء ما.",
+            "hint": "صفحة 32 • صفة"
+      },
+      {
+            "front": "under pressure",
+            "back": "تحت الضغط (شبه جملة) — التعرض للضغط بسبب مطالب ملحة.",
+            "hint": "صفحة 32 • شبه جملة"
+      },
+      {
+            "front": "unfair",
+            "back": "غير عادل (صفة) — غير عادل أو متوازن.",
+            "hint": "صفحة 33 • صفة"
+      },
+      {
+            "front": "unique",
+            "back": "فريد (صفة) — فريد أو غير مكرر.",
+            "hint": "صفحة 33 • صفة"
+      },
+      {
+            "front": "unity",
+            "back": "وحدة (اسم) — حالة التوحد أو الاتحاد.",
+            "hint": "صفحة 33 • اسم"
+      },
+      {
+            "front": "universal",
+            "back": "عالمي (صفة) — ينطبق على الجميع في كل الأماكن.",
+            "hint": "صفحة 33 • صفة"
+      },
+      {
+            "front": "update",
+            "back": "يحدث (فعل) — جعل شيء أكثر حداثة أو مواكباً.",
+            "hint": "صفحة 33 • فعل"
+      },
+      {
+            "front": "useful",
+            "back": "مفيد (صفة) — مفيد أو ذو فائدة.",
+            "hint": "صفحة 33 • صفة"
+      },
+      {
+            "front": "valuable",
+            "back": "قيّم (صفة) — مفيد جداً أو مهم.",
+            "hint": "صفحة 33 • صفة"
+      },
+      {
+            "front": "variety",
+            "back": "تنوع (اسم) — التنوع أو التعدد.",
+            "hint": "صفحة 33 • اسم"
+      },
+      {
+            "front": "version",
+            "back": "إصدار (اسم) — شكل أو نوع خاص من شيء ما.",
+            "hint": "صفحة 33 • اسم"
+      },
+      {
+            "front": "violence",
+            "back": "عنف (اسم) — القوة البدنية التي تهدف إلى إيذاء أو تدمير.",
+            "hint": "صفحة 33 • اسم"
+      },
+      {
+            "front": "warning",
+            "back": "تحذير (اسم) — بيان أو إشارة إلى خطر محتمل.",
+            "hint": "صفحة 34 • اسم"
+      },
+      {
+            "front": "wealthy",
+            "back": "غني (صفة) — يمتلك الكثير من المال أو الموارد.",
+            "hint": "صفحة 34 • صفة"
+      },
+      {
+            "front": "wheel",
+            "back": "عجلة (اسم) — جسم دائري يدور على محور.",
+            "hint": "صفحة 34 • اسم"
+      },
+      {
+            "front": "wing",
+            "back": "جناح (اسم) — جزء من الطائر أو الطائرة يستخدم للطيران.",
+            "hint": "صفحة 34 • اسم"
+      }
+];
+
+    function shuffleArray(array) {
+      const arr = array.slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    let tags = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    let queue = WORDS.map((_, i) => i);
+    let idx = 0;
+
+    const homeScreen = document.getElementById("homeScreen");
+    const studyScreen = document.getElementById("studyScreen");
+    const reviewScreen = document.getElementById("reviewScreen");
+    const quizScreen = document.getElementById("quizScreen");
+    const card = document.getElementById("card");
+    const wordText = document.getElementById("wordText");
+    const hintText = document.getElementById("hintText");
+    const meaningText = document.getElementById("meaningText");
+    const progressText = document.getElementById("progressText");
+    const statusText = document.getElementById("statusText");
+    const studyProgressBar = document.getElementById("studyProgressBar");
+    const reviewCount = document.getElementById("reviewCount");
+    const reviewList = document.getElementById("reviewList");
+
+    function saveTags() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(tags));
+      updateStats();
+    }
+
+    function updateStats() {
+      const mastered = WORDS.filter((_, i) => tags[i] === "mastered").length;
+      const review = WORDS.filter((_, i) => tags[i] === "needs_review").length;
+      reviewCount.textContent = review;
+      document.getElementById("totalCount").textContent = WORDS.length;
+      document.getElementById("masteredCount").textContent = mastered;
+      document.getElementById("reviewStatCount").textContent = review;
+    }
+
+    function showScreen(name) {
+      homeScreen.classList.toggle("hidden", name !== "home");
+      studyScreen.classList.toggle("hidden", name !== "study");
+      reviewScreen.classList.toggle("hidden", name !== "review");
+      quizScreen.classList.toggle("hidden", name !== "quiz");
+      if (name === "review") renderReviewList();
+    }
+
+    function renderCard() {
+      if (!queue.length) {
+        wordText.textContent = "لا توجد كلمات هنا";
+        hintText.textContent = "";
+        meaningText.textContent = "";
+        progressText.textContent = "0 من 0";
+        studyProgressBar.style.width = "0%";
+        return;
+      }
+      const pos = idx % queue.length;
+      const wordIdx = queue[pos];
+      const item = WORDS[wordIdx];
+      card.classList.remove("revealed", "swipe-left", "swipe-right");
+      card.style.transform = "";
+      wordText.textContent = item.front;
+      hintText.textContent = item.hint;
+      meaningText.textContent = item.back;
+      progressText.textContent = `بطاقة ${pos + 1} من ${queue.length}`;
+      studyProgressBar.style.width = `${((pos + 1) / queue.length) * 100}%`;
+      const tag = tags[wordIdx];
+      statusText.textContent = tag === "mastered" ? "متقن ✓" : tag === "needs_review" ? "يحتاج مراجعة" : "غير مصنّف";
+    }
+
+    function markCurrent(tag) {
+      if (!queue.length) return;
+      const wordIdx = queue[idx % queue.length];
+      tags[wordIdx] = tag;
+      saveTags();
+      idx = (idx + 1) % queue.length;
+      renderCard();
+    }
+
+    function startSession(indices) {
+      queue = indices.length ? indices : WORDS.map((_, i) => i);
+      idx = 0;
+      showScreen("study");
+      renderCard();
+    }
+
+    function renderReviewList() {
+      const items = WORDS.map((w, i) => ({ ...w, i })).filter(w => tags[w.i] === "needs_review");
+      if (!items.length) {
+        reviewList.innerHTML = "<p style='color:var(--muted); text-align:center; padding:12px;'>لا توجد كلمات في قائمة المراجعة حالياً — ممتاز!</p>";
+        return;
+      }
+      reviewList.innerHTML = items.map(w => `
+        <div class="review-item">
+          <div>
+            <strong>${w.front}</strong>
+            <div style="color:var(--muted); font-size:13px; margin-top:2px;">${w.back}</div>
+          </div>
+          <button onclick="removeFromReview(${w.i})" class="ok">إتقان</button>
+        </div>
+      `).join("");
+    }
+
+    window.removeFromReview = function(i) {
+      tags[i] = "mastered";
+      saveTags();
+      renderReviewList();
+    };
+
+    let quizQueue = [];
+    let quizIdx = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    const quizProgress = document.getElementById("quizProgress");
+    const quizScoreEl = document.getElementById("quizScore");
+    const quizProgressBar = document.getElementById("quizProgressBar");
+    const quizBody = document.getElementById("quizBody");
+    const quizResult = document.getElementById("quizResult");
+    const quizWord = document.getElementById("quizWord");
+    const quizHint = document.getElementById("quizHint");
+    const quizOptions = document.getElementById("quizOptions");
+    const quizNextBtn = document.getElementById("quizNextBtn");
+
+    function startQuiz() {
+      const allIndices = WORDS.map((_, i) => i);
+      quizQueue = shuffleArray(allIndices).slice(0, Math.min(25, WORDS.length));
+      quizIdx = 0;
+      quizScore = 0;
+      quizBody.classList.remove("hidden");
+      quizResult.classList.add("hidden");
+      showScreen("quiz");
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      quizAnswered = false;
+      quizNextBtn.classList.add("hidden");
+      const currentWordIdx = quizQueue[quizIdx];
+      const item = WORDS[currentWordIdx];
+
+      quizProgress.textContent = `سؤال ${quizIdx + 1} من ${quizQueue.length}`;
+      quizScoreEl.textContent = `النتيجة: ${quizScore}`;
+      quizProgressBar.style.width = `${((quizIdx + 1) / quizQueue.length) * 100}%`;
+      quizWord.textContent = item.front;
+      quizHint.textContent = item.hint;
+
+      const otherIndices = shuffleArray(WORDS.map((_, i) => i).filter(i => i !== currentWordIdx)).slice(0, 3);
+      const optionIndices = shuffleArray([currentWordIdx, ...otherIndices]);
+
+      quizOptions.innerHTML = "";
+      optionIndices.forEach(optIdx => {
+        const btn = document.createElement("button");
+        btn.className = "quiz-opt";
+        btn.textContent = WORDS[optIdx].back;
+        btn.addEventListener("click", () => handleQuizAnswer(btn, optIdx === currentWordIdx, currentWordIdx));
+        quizOptions.appendChild(btn);
+      });
+    }
+
+    function handleQuizAnswer(clickedBtn, isCorrect, correctIdx) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const buttons = quizOptions.querySelectorAll("button");
+      buttons.forEach(b => {
+        b.disabled = true;
+        if (b.textContent === WORDS[correctIdx].back) {
+          b.classList.add("correct");
+        }
+      });
+      if (isCorrect) {
+        quizScore++;
+        quizScoreEl.textContent = `النتيجة: ${quizScore}`;
+      } else {
+        clickedBtn.classList.add("wrong");
+      }
+      quizNextBtn.classList.remove("hidden");
+      quizNextBtn.textContent = (quizIdx + 1 < quizQueue.length) ? "السؤال التالي" : "عرض النتيجة";
+    }
+
+    quizNextBtn.addEventListener("click", () => {
+      quizIdx++;
+      if (quizIdx < quizQueue.length) {
+        renderQuizQuestion();
+      } else {
+        quizBody.classList.add("hidden");
+        quizResult.classList.remove("hidden");
+        document.getElementById("quizResultTitle").textContent = `انتهى الكويز! نتيجتك: ${quizScore} من ${quizQueue.length}`;
+        document.getElementById("quizResultSub").textContent =
+          quizScore === quizQueue.length
+            ? "أداء ممتاز جداً! استمر على هذا المستوى."
+            : "يمكنك إعادة الكويز بترتيب عشوائي جديد بدون تكرار في نفس الجولة.";
+      }
+    });
+
+    card.addEventListener("click", () => card.classList.toggle("revealed"));
+    document.getElementById("masteredBtn").addEventListener("click", () => markCurrent("mastered"));
+    document.getElementById("needsReviewBtn").addEventListener("click", () => markCurrent("needs_review"));
+
+    document.getElementById("homeBtn").addEventListener("click", () => showScreen("home"));
+    document.getElementById("reviewTabBtn").addEventListener("click", () => showScreen("review"));
+    document.getElementById("quizTabBtn").addEventListener("click", startQuiz);
+    document.getElementById("startQuizBtn").addEventListener("click", startQuiz);
+    document.getElementById("quizRestartBtn").addEventListener("click", startQuiz);
+    document.getElementById("quizAgainBtn").addEventListener("click", startQuiz);
+    document.getElementById("quizBackHomeBtn").addEventListener("click", () => showScreen("home"));
+
+    document.getElementById("startOrdered").addEventListener("click", () => startSession(WORDS.map((_, i) => i)));
+    document.getElementById("orderBtn").addEventListener("click", () => startSession(WORDS.map((_, i) => i)));
+    document.getElementById("startRandom").addEventListener("click", () => startSession(shuffleArray(WORDS.map((_, i) => i))));
+    document.getElementById("shuffleBtn").addEventListener("click", () => startSession(shuffleArray(WORDS.map((_, i) => i))));
+    document.getElementById("practiceReviewBtn").addEventListener("click", () => {
+      const arr = WORDS.map((_, i) => i).filter(i => tags[i] === "needs_review");
+      startSession(arr);
+    });
+
+    let startX = 0, currentX = 0, dragging = false;
+    card.addEventListener("pointerdown", e => {
+      dragging = true;
+      startX = e.clientX;
+      card.setPointerCapture(e.pointerId);
+    });
+    card.addEventListener("pointermove", e => {
+      if (!dragging) return;
+      currentX = e.clientX - startX;
+      card.style.transform = `translateX(${currentX}px) rotate(${currentX * 0.03}deg)`;
+      card.classList.toggle("swipe-right", currentX > 45);
+      card.classList.toggle("swipe-left", currentX < -45);
+    });
+    card.addEventListener("pointerup", () => {
+      if (!dragging) return;
+      dragging = false;
+      if (currentX > 85) {
+        markCurrent("mastered");
+      } else if (currentX < -85) {
+        markCurrent("needs_review");
+      } else {
+        card.style.transform = "";
+        card.classList.remove("swipe-left", "swipe-right");
+      }
+      currentX = 0;
+    });
+
+    updateStats();
+    showScreen("home");
+  </script>
+</body>
+</html>
